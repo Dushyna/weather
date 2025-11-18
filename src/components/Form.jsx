@@ -1,5 +1,5 @@
 import {useDispatch} from "react-redux";
-import {getWeather} from "../actions/weatherAction.js";
+import {getWeather} from "../feature/api/weatherActions.js";
 
 const Form = () => {
     const dispatch = useDispatch();
