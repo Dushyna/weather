@@ -1,59 +1,33 @@
 import {createSlice} from "@reduxjs/toolkit";
 import {getWeather} from "../api/weatherActions.js";
-import {setMessage} from "../message/messageSlice.js";
-import {setWeatherInfo} from "../setweather/setWeatherInfoSlice.js";
 
 const weatherSlice = createSlice({
-    name: "gweather",
-    initialState: {
-        country: '',
-        city: '',
-        temp: 0,
-        pressure: 0,
-        sunset: null
-    },
+    name: "weather",
+    initialState: {cod:'200'},
     reducers: {},
     extraReducers: builder => {
         builder
             // .addCase(getWeather.pending, ()=>setMessage('Loading...'))
             .addCase(getWeather.rejected, () => {
-                setMessage('Enter correct city name');
-                setWeatherInfo({})
+                console.log("Error while getting weather slice");
             })
             .addCase(getWeather.fulfilled, (state, action) => {
-                setWeatherInfo({
-                    country: action.payload.sys.country,
-                    city: action.payload.name,
-                    temp: action.payload.main.temp,
-                    pressure: action.payload.main.pressure,
-                    sunset: new Date(action.payload.sys.sunset * 1000)
-                });
-
-                setMessage('');
+                console.log(action.payload);
+                if (action.payload.cod === 200) {
+                    return {
+                        cod: action.payload.cod,
+                        country: action.payload.sys.country,
+                        city: action.payload.name,
+                        temp: action.payload.main.temp,
+                        pressure: action.payload.main.pressure,
+                          sunset: action.payload.sys.sunset * 1000
+                    }
+                } else return {cod: action.payload.cod};
             })
     },
 })
 
 
-// *******************
-// fetch(`${base_url}?q=${city}&appid=${api_key}&units=metric`)
-//     .then(res => res.json())
-//     .then(data => {
-//         dispatch(setWeatherInfo({
-//             country: data.sys.country,
-//             city: data.name,
-//             temp: data.main.temp,
-//             pressure: data.main.pressure,
-//             sunset: new Date(data.sys.sunset * 1000)
-//         }))
-//         dispatch(setMessage(''))
-//     })
-//
-//     .catch(error => {
-//         console.log(error);
-//         dispatch(setMessage('Enter correct city name'))
-//         dispatch(setWeatherInfo({}))
-//     });
-//
+export const {setWeather} = weatherSlice.actions;
 
 export default weatherSlice.reducer;
