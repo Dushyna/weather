@@ -1,7 +1,6 @@
 import {applyMiddleware, legacy_createStore as createStore} from "redux";
 import {weatherReducer} from "../reducer/weatherReducer.js";
 import {thunk} from "redux-thunk";
-import {logger} from "redux-logger/src";
 
 const initialState = {
     weather: {
@@ -16,4 +15,4 @@ const initialState = {
 };
 
 export const store = createStore(weatherReducer,
-    initialState, applyMiddleware(thunk, logger));
+    initialState, applyMiddleware(thunk));
